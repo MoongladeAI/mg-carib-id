@@ -1,0 +1,23 @@
+[package]
+name = "mg-carib-id"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Modular, offline-first signing and fail-closed verification for Caribbean & CARICOM Digital ID standards (ICAO 9303 / Trident ID / NIDS, VerifyTT, ISO/IEC 18013-5 mDL, W3C VC 2.0, SD-JWT, MG-RFC-0030)."
+repository = "https://github.com/MoongladeAI/mg-carib-id"
+
+[dependencies]
+# Local sibling path to Public/mg-crypto for offline/workspace builds;
+# swap to git = "https://github.com/MoongladeAI/mg-crypto" or crates.io on release.
+mg-jcs = { path = "../mg-crypto/crates/mg-jcs", version = "0.1.0" }
+mg-ed25519 = { path = "../mg-crypto/crates/mg-ed25519", version = "0.1.0" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
+sha2 = "=0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

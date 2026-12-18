@@ -1,0 +1,22 @@
+{
+  "standard": "Moonglade Source Integrity Manifest v1",
+  "crate": "mg-carib-id",
+  "version": "0.1.0",
+  "generated": "2026-12-02T11:37:47.188333+00:00",
+  "files": {
+    "Cargo.toml": "d8cc756f701ff59393a2c15a00c1112a452a3ae2299ea8a37e7dfb46c20f494d",
+    "src/lib.rs": "57d6a5e976dd5e4d99a29a9f9dba926bcba9f5158665dd0460a74518ed4f7f7e",
+    "src/main.rs": "3e4fe1c2e5246e4b051d62888f5f7adaf14757d025e5e2e49f0441632a23e6a8",
+    "src/adapters/mod.rs": "aadf03e30378dee9741a417c355e085a6a2c1eb97bbd41bace6210337e5137fe",
+    "src/proof_attestation.rs": "e8bfd54e8c82b419e204db51747e294b1e80e7d288dd78f5042142acaf601c94",
+    "tests/golden_vectors.rs": "86942b14f06cc06f504905ca82957f434820902895f1efe91c765aad4579b394",
+    "tests/source_integrity.rs": "8fa25806e44d233f1a31eba6e39ff153f32c154c9f1ce07a1957bd4b210fc815",
+    "proofs/CoreInvariants.lean": "829b3ed1c340ead16d43f0a2d83eea85247ef98b28631be081369dd2feb36dc0",
+    "proofs/Icao9303Sod.lean": "5326a57c8b72ce198fe66e104eac730f500b62b07e17d1311483ccf483f57ac0",
+    "proofs/Iso18013Mdl.lean": "11e7da6ad1ff62490fe45b1cd3e891533a3e6067b1fa8e4e8fc671a2a15e85bd",
+    "proofs/MoongladeDpiV1.lean": "449d1891e98689d51099fa2cb2c2c3f69584063261c2c5e0d174ae0c6c0239fc",
+    "proofs/SdJwt.lean": "ed5ee61b94b96f6055004f30a61dd5317e0eb7b47a1373c7fc345b0b90aed1c1",
+    "proofs/VerifyTt.lean": "f7961f558d91bebb3e77509c80157c573e72415c3f0f7c99be1e8fbc6dfd6207",
+    "proofs/W3cVc20.lean": "cebd3beba4fae20c45afd4c2b0f524dc3be3819adcffd9f9a51b32bc1a5af473"
+  }
+}

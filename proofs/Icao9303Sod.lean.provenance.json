@@ -1,0 +1,22 @@
+{
+  "standard": "Moonglade Proof Attestation Sidecar v1",
+  "artifact": "Icao9303Sod.lean",
+  "standard_id": "icao-9303-sod",
+  "scope": "mg-carib-id:proof:icao-9303-sod:Icao9303Sod.lean",
+  "sha256": "5326a57c8b72ce198fe66e104eac730f500b62b07e17d1311483ccf483f57ac0",
+  "lean_compile_status": "authored_pending_lean4_ci",
+  "created": "2026-12-02T11:01:05.965344+00:00",
+  "attestations": [
+    {
+      "signer_id": "did:web:moonglade.bb",
+      "role": "StudioAuthor",
+      "status": "hash_anchored_pending_gpg_or_keybroker_seal"
+    }
+  ],
+  "co_signers_expected": [
+    {
+      "role": "MinistryAuthority",
+      "note": "Reserved for national/CARICOM ministry co-signature over identical sha256"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "standard": "Moonglade Proof Attestation Sidecar v1",
+  "artifact": "Iso18013Mdl.lean",
+  "standard_id": "iso-18013-5-mdl",
+  "scope": "mg-carib-id:proof:iso-18013-5-mdl:Iso18013Mdl.lean",
+  "sha256": "11e7da6ad1ff62490fe45b1cd3e891533a3e6067b1fa8e4e8fc671a2a15e85bd",
+  "lean_compile_status": "authored_pending_lean4_ci",
+  "created": "2026-12-02T11:01:05.965344+00:00",
+  "attestations": [
+    {
+      "signer_id": "did:web:moonglade.bb",
+      "role": "StudioAuthor",
+      "status": "hash_anchored_pending_gpg_or_keybroker_seal"
+    }
+  ],
+  "co_signers_expected": [
+    {
+      "role": "MinistryAuthority",
+      "note": "Reserved for national/CARICOM ministry co-signature over identical sha256"
+    }
+  ]
+}

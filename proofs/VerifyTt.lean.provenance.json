@@ -1,0 +1,22 @@
+{
+  "standard": "Moonglade Proof Attestation Sidecar v1",
+  "artifact": "VerifyTt.lean",
+  "standard_id": "tt-verify-tt-v1",
+  "scope": "mg-carib-id:proof:tt-verify-tt-v1:VerifyTt.lean",
+  "sha256": "f7961f558d91bebb3e77509c80157c573e72415c3f0f7c99be1e8fbc6dfd6207",
+  "lean_compile_status": "authored_pending_lean4_ci",
+  "created": "2026-12-02T11:15:14.434926+00:00",
+  "attestations": [
+    {
+      "signer_id": "did:web:moonglade.bb",
+      "role": "StudioAuthor",
+      "status": "hash_anchored_pending_gpg_or_keybroker_seal"
+    }
+  ],
+  "co_signers_expected": [
+    {
+      "role": "MinistryAuthority",
+      "note": "Reserved for Ministry of Digital Transformation (Trinidad & Tobago) co-signature"
+    }
+  ]
+}

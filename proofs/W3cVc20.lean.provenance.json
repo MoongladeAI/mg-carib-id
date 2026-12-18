@@ -1,0 +1,22 @@
+{
+  "standard": "Moonglade Proof Attestation Sidecar v1",
+  "artifact": "W3cVc20.lean",
+  "standard_id": "w3c-vc-2.0",
+  "scope": "mg-carib-id:proof:w3c-vc-2.0:W3cVc20.lean",
+  "sha256": "cebd3beba4fae20c45afd4c2b0f524dc3be3819adcffd9f9a51b32bc1a5af473",
+  "lean_compile_status": "authored_pending_lean4_ci",
+  "created": "2026-12-02T11:01:05.965344+00:00",
+  "attestations": [
+    {
+      "signer_id": "did:web:moonglade.bb",
+      "role": "StudioAuthor",
+      "status": "hash_anchored_pending_gpg_or_keybroker_seal"
+    }
+  ],
+  "co_signers_expected": [
+    {
+      "role": "MinistryAuthority",
+      "note": "Reserved for national/CARICOM ministry co-signature over identical sha256"
+    }
+  ]
+}
