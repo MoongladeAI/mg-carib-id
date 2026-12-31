@@ -12,8 +12,8 @@ repository = "https://github.com/MoongladeAI/mg-carib-id"
 # swap to git = "https://github.com/MoongladeAI/mg-crypto" or crates.io on release.
 mg-jcs = { path = "../mg-crypto/crates/mg-jcs", version = "0.1.0" }
 mg-ed25519 = { path = "../mg-crypto/crates/mg-ed25519", version = "0.1.0" }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
 sha2 = "=0.10.9"
 
 [lints.rust]

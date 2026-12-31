@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "generated": "2026-12-02T11:37:47.188333+00:00",
   "files": {
-    "Cargo.toml": "d8cc756f701ff59393a2c15a00c1112a452a3ae2299ea8a37e7dfb46c20f494d",
+    "Cargo.toml": "b714a33c9cc217086315938f5e529629a74bb3afb381ca0ae705c13e651eb3e5",
     "src/lib.rs": "1f4f188e01a38d000658ce4c17246055320fb0ce7e97e95f0187ec61757c48ea",
     "src/main.rs": "4447d2846c0604f84dd6445befda3b24e20fd13b9dbb338029e6787854ac1a59",
     "src/adapters/mod.rs": "17d29889e741a960a2e651ec424f413b840fb33e64b115ae8787444aaa19d19d",
