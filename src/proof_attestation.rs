@@ -69,8 +69,8 @@ pub fn sign_proof_artifact(
     let canon = canonical_proof_bytes(proof_bytes);
     let sha256_hex = hex_encode(&Sha256::digest(&canon));
     let scope = proof_scope(standard_id, artifact);
-    let sig = mg_ed25519::sign_scoped(signing_key, &scope, &canon)
-        .map_err(|_| IdError::SigningFailed)?;
+    let sig =
+        mg_ed25519::sign_scoped(signing_key, &scope, &canon).map_err(|_| IdError::SigningFailed)?;
     Ok(ProofSignature {
         signer_id: signer_id.into(),
         role,

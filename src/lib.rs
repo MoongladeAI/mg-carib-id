@@ -238,7 +238,13 @@ impl AdapterRegistry {
                 reason: RejectionReason::UnsupportedStandard,
             };
         };
-        adapter.verify(cred, trust_store, expected_ministry_scope, now_unix, disclosures)
+        adapter.verify(
+            cred,
+            trust_store,
+            expected_ministry_scope,
+            now_unix,
+            disclosures,
+        )
     }
 }
 
@@ -269,8 +275,8 @@ pub fn sign_canonical_ed25519(
         &payload.standard_id,
         &payload.ministry_scope,
     );
-    let sig = mg_ed25519::sign_scoped(signing_key, &scope, &canon)
-        .map_err(|_| IdError::SigningFailed)?;
+    let sig =
+        mg_ed25519::sign_scoped(signing_key, &scope, &canon).map_err(|_| IdError::SigningFailed)?;
     Ok(SignedCredential {
         payload,
         signature_hex: hex_encode(&sig.to_bytes()),

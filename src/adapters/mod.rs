@@ -44,7 +44,13 @@ pub trait StandardAdapter: Send + Sync {
         if let Err(reason) = self.validate_payload(&cred.payload) {
             return VerificationVerdict::Rejected { reason };
         }
-        verify_canonical_ed25519(cred, trust_store, expected_ministry_scope, now_unix, disclosures)
+        verify_canonical_ed25519(
+            cred,
+            trust_store,
+            expected_ministry_scope,
+            now_unix,
+            disclosures,
+        )
     }
 }
 

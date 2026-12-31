@@ -30,20 +30,20 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 fn run_verify_manifest(manifest_path: &Path) -> Result<usize, String> {
-    let root = manifest_path
-        .parent()
-        .unwrap_or_else(|| Path::new("."));
+    let root = manifest_path.parent().unwrap_or_else(|| Path::new("."));
     let raw = fs::read_to_string(manifest_path)
         .map_err(|e| format!("failed reading {}: {e}", manifest_path.display()))?;
     let manifest: SourceManifest =
         serde_json::from_str(&raw).map_err(|e| format!("invalid manifest JSON: {e}"))?;
 
     for (rel, expected) in &manifest.files {
-        let bytes = fs::read(root.join(rel))
-            .map_err(|e| format!("missing attested file {rel}: {e}"))?;
+        let bytes =
+            fs::read(root.join(rel)).map_err(|e| format!("missing attested file {rel}: {e}"))?;
         let actual = sha256_hex(&canonical_proof_bytes(&bytes));
         if &actual != expected {
-            return Err(format!("hash mismatch in {rel}: expected {expected}, got {actual}"));
+            return Err(format!(
+                "hash mismatch in {rel}: expected {expected}, got {actual}"
+            ));
         }
     }
     Ok(manifest.files.len())
@@ -56,11 +56,27 @@ fn run_self_test() -> Result<usize, String> {
     trust.register_issuer("did:web:dpi.caricom.org", vk);
 
     let cases = [
-        (CaribbeanJurisdiction::Barbados, "icao-9303-sod", "bb:trident:immigration"),
-        (CaribbeanJurisdiction::TrinidadAndTobago, "tt-verify-tt-v1", "tt:mdt:verifytt"),
+        (
+            CaribbeanJurisdiction::Barbados,
+            "icao-9303-sod",
+            "bb:trident:immigration",
+        ),
+        (
+            CaribbeanJurisdiction::TrinidadAndTobago,
+            "tt-verify-tt-v1",
+            "tt:mdt:verifytt",
+        ),
         (CaribbeanJurisdiction::Jamaica, "w3c-vc-2.0", "jm:nira:kyc"),
-        (CaribbeanJurisdiction::Guyana, "iso-18013-5-mdl", "gy:transport:mdl"),
-        (CaribbeanJurisdiction::CaricomRegional, "mg-rfc-0030-dpi-v1", "caricom:dpi:border"),
+        (
+            CaribbeanJurisdiction::Guyana,
+            "iso-18013-5-mdl",
+            "gy:transport:mdl",
+        ),
+        (
+            CaribbeanJurisdiction::CaricomRegional,
+            "mg-rfc-0030-dpi-v1",
+            "caricom:dpi:border",
+        ),
     ];
 
     for (jurisdiction, standard_id, scope) in cases {
@@ -102,12 +118,16 @@ fn main() -> ExitCode {
             }
         },
         Some("verify-manifest") => {
-            let path = args
-                .next()
-                .map_or_else(|| Path::new("MANIFEST.sha256.json").to_path_buf(), Into::into);
+            let path = args.next().map_or_else(
+                || Path::new("MANIFEST.sha256.json").to_path_buf(),
+                Into::into,
+            );
             match run_verify_manifest(&path) {
                 Ok(n) => {
-                    println!("PASS: verified {n} attested source/proof files in {}", path.display());
+                    println!(
+                        "PASS: verified {n} attested source/proof files in {}",
+                        path.display()
+                    );
                     ExitCode::SUCCESS
                 }
                 Err(e) => {
@@ -117,7 +137,9 @@ fn main() -> ExitCode {
             }
         }
         _ => {
-            println!("mg-carib-id v0.1.0\nUsage:\n  mg-carib-id self-test\n  mg-carib-id verify-manifest [MANIFEST.sha256.json]");
+            println!(
+                "mg-carib-id v0.1.0\nUsage:\n  mg-carib-id self-test\n  mg-carib-id verify-manifest [MANIFEST.sha256.json]"
+            );
             ExitCode::SUCCESS
         }
     }

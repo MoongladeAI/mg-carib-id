@@ -21,11 +21,27 @@ fn all_six_builtin_standards_pass_deterministic_golden_roundtrip() {
     trust.register_issuer("did:web:dpi.caricom.org", vk);
 
     let cases = [
-        (CaribbeanJurisdiction::Barbados, "icao-9303-sod", "bb:trident:immigration"),
-        (CaribbeanJurisdiction::TrinidadAndTobago, "tt-verify-tt-v1", "tt:mdt:verifytt"),
+        (
+            CaribbeanJurisdiction::Barbados,
+            "icao-9303-sod",
+            "bb:trident:immigration",
+        ),
+        (
+            CaribbeanJurisdiction::TrinidadAndTobago,
+            "tt-verify-tt-v1",
+            "tt:mdt:verifytt",
+        ),
         (CaribbeanJurisdiction::Jamaica, "w3c-vc-2.0", "jm:nira:kyc"),
-        (CaribbeanJurisdiction::Guyana, "iso-18013-5-mdl", "gy:transport:mdl"),
-        (CaribbeanJurisdiction::CaricomRegional, "mg-rfc-0030-dpi-v1", "caricom:dpi:border"),
+        (
+            CaribbeanJurisdiction::Guyana,
+            "iso-18013-5-mdl",
+            "gy:transport:mdl",
+        ),
+        (
+            CaribbeanJurisdiction::CaricomRegional,
+            "mg-rfc-0030-dpi-v1",
+            "caricom:dpi:border",
+        ),
     ];
 
     for (jurisdiction, standard_id, scope) in cases {
