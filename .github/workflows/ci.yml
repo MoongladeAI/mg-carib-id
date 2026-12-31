@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mg-carib-id
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: mg-carib-id
+      # Cargo.toml uses ../mg-crypto path dependencies, so the sibling repo must
+      # be present. Pinned so an mg-crypto version bump cannot break --locked.
+      - uses: actions/checkout@v7
+        with:
+          repository: MoongladeAI/mg-crypto
+          ref: 4420abc4f5f00aa3d36f7264247edeed82fb24c5
+          path: mg-crypto
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Run tests & source integrity check
+        run: cargo test --locked
+      - name: Verify manifest via CLI
+        run: cargo run --locked -- verify-manifest
+      - name: Check docs build
+        run: cargo doc --locked --no-deps
+
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-audit
+        run: cargo install --locked cargo-audit
+      - name: Audit Cargo.lock
+        run: cargo audit

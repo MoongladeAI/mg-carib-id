@@ -37,7 +37,12 @@ Every `.lean` proof carries an individual `<Proof>.lean.provenance.json` sidecar
 
 ## Verification
 
+`Cargo.toml` points at `../mg-crypto`, so clone both repositories side by side:
+
 ```bash
+git clone https://github.com/MoongladeAI/mg-crypto
+git clone https://github.com/MoongladeAI/mg-carib-id
+cd mg-carib-id
 cargo test
 cargo clippy --all-targets
 cargo run -- self-test
